@@ -1,9 +1,9 @@
 /* eslint-disable react/prop-types */
 
 
-const Button = ({type, text}) => {
+const Button = ({type, link, text}) => {
     return(
-        <button className={type}>{text}</button>
+        <button className={type}><a href={link} target="_blank">{text}</a></button>
     )
 }
 

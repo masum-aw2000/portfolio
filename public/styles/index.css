@@ -6,7 +6,7 @@
 
   color-scheme: light dark;
   color: var(--color-text-dark);
-  background-color: var(--color-background-dark);
+  background-color: var(--color-secondary);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -14,9 +14,9 @@
   -moz-osx-font-smoothing: grayscale;
 
   --color-primary: #7BAE7F;
-  --color-secondary: #454851;
+  --color-secondary: #282f45;
   --color-text-dark: #FCEFF9;
-  --color-background-dark: #292B32;
+  --color-background-dark: #1d243b;
 
   --default-font: 'Roboto';
   --header-font: 'Poppins';
@@ -28,7 +28,7 @@
 }
 
 img{
-  max-width: 450px;
+  max-width: 350px;
 }
 
 hr {
@@ -72,9 +72,31 @@ header{
 
 }
 
+#hero h1{
+  font-size: 4.5rem;
+}
+
 #hero-text{
   font-size: 22px;
+  margin: 0 auto;
+  margin-bottom: 3rem;
   max-width: 650px;
+}
+
+
+
+.links{
+  display: flex;
+  margin-top: 4.5rem;
+  justify-content: center;
+}
+
+.links i{
+  margin-inline: 2rem;
+}
+
+i{
+  font-size: 65px;
 }
 
 #image {
@@ -88,16 +110,7 @@ header{
   text-decoration:none;
 }
 
-a:visited{
-  text-decoration: none;
-}
 
-a:active{
-  text-decoration: none;
-}
-a:hover {
-  color: var(--color-primary);
-}
 
 h1{
   font-family: var(--header-font);
@@ -117,7 +130,8 @@ h1 {
 }
 .card-container {
   display: flex;
-  background: linear-gradient(to right, rgba(0, 0, 0, 0), var(--color-secondary), rgba(0, 0, 0, 0.026));
+  /* background: linear-gradient(to right, rgba(0, 0, 0, 0), var(--color-secondary), rgba(0, 0, 0, 0.026)); */
+  background-color: var(--color-background-dark);
   min-width: 450px;
   width: 850px;
   padding: 3rem;
@@ -155,6 +169,7 @@ h1 {
 
 .card-desc, .card-img {
   position: relative;
+  margin-inline: 1.2rem;
   z-index: 1;
 }
 
@@ -184,8 +199,35 @@ button{
   cursor: pointer;
 }
 
+button:hover, button a:hover{
+  color: white;
+
+}
+
+
 .card-btn{
   border-radius: 0;
   width: 12rem;
-  
+}
+
+.card-btn a {
+  text-decoration: none;
+  width: 100%;
+  color: var(--color-background-dark);
+}
+
+.card-btn :hover{
+  text-decoration: none;
+  color: var(--color-text-dark);
+}
+
+a:visited{
+  text-decoration: none;
+}
+
+a:active{
+  text-decoration: none;
+}
+a:hover {
+  color: var(--color-primary);
 }

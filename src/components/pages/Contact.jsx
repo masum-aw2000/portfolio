@@ -3,9 +3,8 @@ import { useState } from "react";
 import Button from "../card/Button";
 
 const Contact = () => {
-
-    const [remainingChars, setRemainingChars] = useState(250);
-    const [formData, setFormData] = useState({
+  const [remainingChars, setRemainingChars] = useState(250);
+  const [formData, setFormData] = useState({
     name: "",
     email: "",
     company: "",
@@ -20,8 +19,8 @@ const Contact = () => {
     });
 
     // update remaining chars
-    if (name === "message"){
-        setRemainingChars(250 - value.length);
+    if (name === "message") {
+      setRemainingChars(250 - value.length);
     }
     // log form data
   };
@@ -40,9 +39,8 @@ const Contact = () => {
     console.log("Form data submitted.\n", formData);
   };
 
-  const remainingCharsClass = remainingChars <= 0 ? 'remaining-chars error' : 'remaining-chars';
-
-
+  const remainingCharsClass =
+    remainingChars <= 0 ? "remaining-chars error" : "remaining-chars";
 
   return (
     <div className="form-container">
@@ -94,8 +92,16 @@ const Contact = () => {
             required
           />
         </div>
-        <p className={remainingCharsClass}>Remaining Characters: {remainingChars}</p>
-        <button>Submit</button>
+        <p className={remainingCharsClass}>
+          Remaining Characters: {remainingChars}
+        </p>
+        <div className="bottom">
+          <button>Submit</button>
+          <div className="links">
+            <i className="fa-brands fa-github"></i>
+            <i className="fa-brands fa-linkedin"></i>
+          </div>
+        </div>
       </form>
     </div>
   );

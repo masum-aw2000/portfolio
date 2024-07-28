@@ -1,31 +1,23 @@
 import Link from "./Link";
 
-
 const Nav = () => {
-    return (
-        <nav>
-            {/* About Link */}
-            <Link
-                name="about"
-                destination="#"
-                className="nav-link"
-            />
+  return (
+    <nav>
+    <div className="logo">.md</div>
+      <div className="nav-links" id="local">
+        {/* About Link */}
+        <Link name="about" destination="#" className="nav-link" />
 
-            {/* Portfolio Link */}
-            <Link
-                name="portfolio"
-                destination="#"
-                className="nav-link"
-            />
+        {/* Portfolio Link */}
+        <Link name="portfolio" destination="#" className="nav-link" />
 
-            {/* Contact Link */}
+        {/* Contact Link */}
 
-            <Link
-                name="contact"
-                destination="#"
-                className="nav-link"
-            />
-        </nav>
-    )
-}
+        <Link name="contact" destination="#" className="nav-link" />
+
+      </div>
+        
+    </nav>
+  );
+};
 export default Nav;

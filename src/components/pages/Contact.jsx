@@ -1,6 +1,5 @@
-// src/components/pages/Contact.jsx
 import { useState } from "react";
-import Button from "../card/Button";
+import { useForm, ValidationError } from '@formspree/react';
 
 const Contact = () => {
   const [remainingChars, setRemainingChars] = useState(250);
@@ -11,6 +10,8 @@ const Contact = () => {
     message: "",
   });
 
+  const [state, handleSubmit] = useForm("xkgwjkwr");
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({
@@ -18,35 +19,22 @@ const Contact = () => {
       [name]: value,
     });
 
-    // update remaining chars
     if (name === "message") {
-      setRemainingChars(250 - value.length);
+      const charsLeft = 250 - value.length;
+      setRemainingChars(charsLeft);
     }
-    // log form data
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault(); // prevent default behavior
+  if (state.succeeded) {
+    return <p>Thanks for your message!</p>;
+  }
 
-    // ensure all fields are filled
-    if (!formData.name || !formData.email || !formData.message) {
-      alert("Please fill out required fields.");
-      return;
-    }
-
-    setRemainingChars(250);
-    // check if remaining chars > 0, if so apply proper class
-    console.log("Form data submitted.\n", formData);
-  };
-
-  const remainingCharsClass =
-    remainingChars <= 0 ? "remaining-chars error" : "remaining-chars";
+  const remainingCharsClass = remainingChars <= 0 ? 'remaining-chars error' : 'remaining-chars';
 
   return (
     <div className="form-container">
       <form className="contact-form" onSubmit={handleSubmit}>
         <div className="contact-field">
-          {/* name input */}
           <label>Name</label>
           <input
             type="text"
@@ -56,8 +44,8 @@ const Contact = () => {
             onChange={handleChange}
             required
           />
+          <ValidationError prefix="Name" field="name" errors={state.errors} />
         </div>
-        {/* email input */}
         <div className="contact-field">
           <label>Email</label>
           <input
@@ -68,8 +56,8 @@ const Contact = () => {
             onChange={handleChange}
             required
           />
+          <ValidationError prefix="Email" field="email" errors={state.errors} />
         </div>
-        {/* company input (optional) */}
         <div className="contact-field">
           <label>Company</label>
           <input
@@ -79,8 +67,8 @@ const Contact = () => {
             value={formData.company}
             onChange={handleChange}
           />
+          <ValidationError prefix="Company" field="company" errors={state.errors} />
         </div>
-        {/* message input */}
         <div className="contact-field">
           <label>Message</label>
           <textarea
@@ -91,17 +79,10 @@ const Contact = () => {
             onChange={handleChange}
             required
           />
+          <ValidationError prefix="Message" field="message" errors={state.errors} />
         </div>
-        <p className={remainingCharsClass}>
-          Remaining Characters: {remainingChars}
-        </p>
-        <div className="bottom">
-          <button>Submit</button>
-          <div className="links">
-            <i className="fa-brands fa-github"></i>
-            <i className="fa-brands fa-linkedin"></i>
-          </div>
-        </div>
+        <p className={remainingCharsClass}>Remaining Characters: {remainingChars}</p>
+        <button type="submit" disabled={state.submitting}>Submit</button>
       </form>
     </div>
   );

@@ -3,7 +3,7 @@
 import {useRef, useEffect} from 'react';
 import Button from "./Button";
 
-const Card = ({ cardTitle, cardDescription, imgURL }) => {
+const Card = ({ cardTitle, cardDescription, imgURL, link }) => {
     const cardRef = useRef(null);
 
     useEffect(() => {
@@ -37,7 +37,7 @@ const Card = ({ cardTitle, cardDescription, imgURL }) => {
             <div className="card-desc">
                 <div className="card-title">{cardTitle}</div>
                 <div className="card-body">{cardDescription}</div>
-                <Button type="card-btn" text="View" />
+                <Button link={link} type="card-btn" text="View" />
             </div>
             <div className="card-img"><img src={imgURL}></img></div>
         </div>

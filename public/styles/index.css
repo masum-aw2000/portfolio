@@ -6,7 +6,7 @@
 
   color-scheme: light dark;
   color: var(--color-text-dark);
-  background-color: var(--color-background-dark);
+  background-color: var(--color-secondary);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -14,9 +14,9 @@
   -moz-osx-font-smoothing: grayscale;
 
   --color-primary: #7BAE7F;
-  --color-secondary: #454851;
+  --color-secondary: #282f45;
   --color-text-dark: #FCEFF9;
-  --color-background-dark: #292B32;
+  --color-background-dark: #1d243b;
 
   --default-font: 'Roboto';
   --header-font: 'Poppins';
@@ -28,7 +28,7 @@
 }
 
 img{
-  max-width: 450px;
+  max-width: 350px;
 }
 
 hr {
@@ -41,7 +41,7 @@ hr {
 nav{
   display: flex;
   flex-direction: row;
-  text-align: center;
+  vertical-align: middle;
   /* align-items: center; */
   justify-content: space-between;
 
@@ -49,7 +49,7 @@ nav{
 
 header{
   margin: 0 auto;
-  max-width: 650px;
+  /* max-width: 650px; */
   padding-bottom: 15px;
   border-bottom: 1px solid #7bae7f;
   border-left: none;
@@ -58,7 +58,7 @@ header{
 }
 
 .hero-content{
-  margin-top: 7.5rem;
+  margin-top: 5rem;
 }
 
 #hero{
@@ -72,14 +72,47 @@ header{
 
 }
 
+#hero h1{
+  font-size: 4.5rem;
+}
+
 #hero-text{
   font-size: 22px;
+  margin: 0 auto;
+  margin-bottom: 3rem;
   max-width: 650px;
+}
+
+
+
+.links{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.links i{
+  margin-inline: 1rem;
+}
+
+i{
+  font-size: 35px;
 }
 
 #image {
   /* margin: 0 auto;
   text-align: center; */
+}
+
+.nav-links{
+  display: flex;
+  flex-direction: row;
+
+
+}
+
+.nav-link{
+  margin-inline-end: .7rem;
 }
 
 .nav-link a {
@@ -88,23 +121,12 @@ header{
   text-decoration:none;
 }
 
-a:visited{
-  text-decoration: none;
+#local{
+  vertical-align: middle;
 }
-
-a:active{
-  text-decoration: none;
-}
-a:hover {
-  color: var(--color-primary);
-}
-
-h1{
-  font-family: var(--header-font);
-}
-
 
 h1 {
+  font-family: var(--header-font);
   font-size: 3.2em;
   line-height: 1.1;
 }
@@ -117,7 +139,8 @@ h1 {
 }
 .card-container {
   display: flex;
-  background: linear-gradient(to right, rgba(0, 0, 0, 0), var(--color-secondary), rgba(0, 0, 0, 0.026));
+  /* background: linear-gradient(to right, rgba(0, 0, 0, 0), var(--color-secondary), rgba(0, 0, 0, 0.026)); */
+  background-color: var(--color-background-dark);
   min-width: 450px;
   width: 850px;
   padding: 3rem;
@@ -155,6 +178,7 @@ h1 {
 
 .card-desc, .card-img {
   position: relative;
+  margin-inline: 1.2rem;
   z-index: 1;
 }
 
@@ -184,8 +208,106 @@ button{
   cursor: pointer;
 }
 
+button:hover, button a:hover{
+  color: white;
+
+}
+
+
 .card-btn{
   border-radius: 0;
   width: 12rem;
-  
+}
+
+.card-btn a {
+  text-decoration: none;
+  width: 100%;
+  color: var(--color-background-dark);
+}
+
+.card-btn :hover{
+  text-decoration: none;
+  color: var(--color-text-dark);
+}
+
+form{
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  flex-wrap: wrap;
+  background-color: var(--color-background-dark);
+  padding: 2rem;
+  border-radius: 12px;
+}
+
+.form-container{
+  margin: 0 auto;
+  max-width: 500px;
+}
+
+.contact-field{
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.2rem;
+}
+
+.contact-field label {
+  margin-bottom: .5rem;
+  font-family: 'Poppins';
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.contact-field input, textarea{
+  background-color: #1d243b;
+  resize: none;
+  color: var(--color-text-dark);
+  font-family: var(--default-font);
+  font-size: 14px;
+  border-style: solid;
+  border-width: .8px;
+  border-radius: .2rem;
+  border-color: var(--color-text-dark);
+  padding: .7rem;
+  transition: border-color 0.3s ease;
+}
+
+textarea{
+  height: 100px;
+  width: auto;
+}
+
+input:focus, textarea:focus{
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.remaining-chars{
+  font-family: 'Roboto';
+  font-size: 14px;
+  color: #515971
+}
+
+.remaining-chars.error {
+  color:#ff5a5a;
+}
+
+.bottom{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  /* vertical-align:text-top; */
+
+}
+
+a:visited{
+  text-decoration: none;
+}
+
+a:active{
+  text-decoration: none;
+}
+a:hover {
+  color: var(--color-primary);
 }

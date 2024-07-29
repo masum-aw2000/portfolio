@@ -14,18 +14,17 @@ function App() {
       <section id='hero'>
         <Hero />
       </section>
-      <hr></hr>
+      {/* <hr></hr> */}
       {/* portfolio */}
-      <section id='portfolio'>
+     {/*<section id='portfolio'>
       <h1>Projects</h1>
         <Portfolio/>
       </section>
       <hr></hr>
-      {/* contact */}
+    
       <section id='contact'>
         <Contact />
-      </section>
-
+      </section>*/}
     </div>
   )
 }

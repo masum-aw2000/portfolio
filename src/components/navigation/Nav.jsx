@@ -3,7 +3,7 @@ import Link from "./Link";
 const Nav = () => {
   return (
     <nav>
-    <div className="logo">.md</div>
+    <div className="logo"><img src="/img/logo.svg"></img></div>
       <div className="nav-links" id="local">
         {/* About Link */}
         <Link name="about" destination="#" className="nav-link" />

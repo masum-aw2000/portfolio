@@ -74,7 +74,6 @@ header{
   /* align-items: center; */
   justify-content: center;
   margin-block: .8rem;
-
 }
 
 #hero h1{
@@ -125,10 +124,12 @@ header{
 
 .identification-card-back {
   transform: rotateY(180deg); /* Rotate the back side 180 degrees */
+  transition: .6s ease;
 }
 
 .identification-card-container.flipped .identification-card {
   transform: rotateY(180deg); /* Rotate the card 180 degrees when flipped */
+  transition: .6s ease;
 }
 
 .id-header, .id-header-back{

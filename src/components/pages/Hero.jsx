@@ -2,7 +2,11 @@
 import IdentificationCard from "../card/IdentificationCard";
 
 const Hero = () => {
-    return <IdentificationCard/>
+    return (
+        <section id="hero">
+            <IdentificationCard/>
+        </section>
+    )
 }
 
 export default Hero;

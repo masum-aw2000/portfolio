@@ -22,6 +22,7 @@
   --color-card-bg: #dededb;
   --color-card-text: #3D3D3D;
   --color-card-text-t: #3d3d3d92;
+  --color-form-bg: #938E88;
 
   --default-font: 'Roboto';
   --header-font: 'Poppins';
@@ -62,36 +63,42 @@ header{
   border-top: none;
 }
 
+
 .hero-content{
   margin-top: 5rem;
+  margin-inline: 1.4rem;
 }
 
 #hero{
   /* min-height: 75vh; */
   display: flex;
   /* flex-direction: row; */
-  text-align: center;
+  text-align: left;
   /* align-items: center; */
   justify-content: center;
   margin-block: .8rem;
 }
 
-#hero h1{
-  font-size: 4.5rem;
+h2{
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-card-text);
+  margin-block: 0;
 }
 
 #hero-text{
   font-size: 22px;
-  margin: 0 auto;
+  font-weight: 400;
+  /* margin: 0 auto; */
+  color: var(--color-card-text);
   margin-bottom: 3rem;
   max-width: 650px;
+  line-height: 190%;
 }
 .identification-card-container {
   perspective: 1000px; /* Provides the 3D perspective for the flip effect */
   width: 800px; /* Set a specific width */
   height: 600px; /* Set a specific height */
-
-  
 }
 
 
@@ -104,13 +111,12 @@ header{
 }
 
 
-
 .identification-card-front,
 .identification-card-back {
   position: absolute;
   width: 100%;
   height: 100%;
-  background-color: #dededb; /* Set the background color for both faces */
+  background-color: var(--color-card-bg); /* Set the background color for both faces */
   backface-visibility: hidden;
   border-radius: 12px;
   transition: 0.3s ease;
@@ -148,12 +154,15 @@ header{
 }
 
 
-.id-image img{
+.image{
   border-radius: 100%;
   border: solid 10px #8ea490;
- 
   width: 200px;
   height: auto;
+}
+
+#profile {
+  width: 350px;
 }
 
 .id-body, .id-body-back{
@@ -170,8 +179,8 @@ header{
 }
 
 .id-body-back p {
-  font-size: 20px;
-  margin-bottom: 4.2em;
+  font-size: 24px;
+  margin-bottom: 2em;
 }
 
 .id-footer{ 
@@ -184,7 +193,6 @@ i{
 
 .fa-github, .fa-linkedin {
   color: var(--color-card-text);
-  font-size: 3em;
   transition: .3s ease;
 }
 
@@ -240,13 +248,13 @@ i{
 
 .nav-links{
   display: flex;
+  justify-content: center;
   flex-direction: row;
-
-
 }
 
 .nav-link{
-  margin-inline-end: .7rem;
+  margin-inline: .7rem;
+  text-align: center;
 }
 
 .nav-link a {
@@ -364,20 +372,28 @@ button:hover, button a:hover{
   color: var(--color-text-dark);
 }
 
+.form-container{
+  display: flex;
+  justify-content: center;
+  margin-top: 5rem;
+}
+
+#contact h2{
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
 form{
   display: flex;
   flex-direction: column;
   flex: 1;
   flex-wrap: wrap;
-  background-color: var(--color-background-dark);
+  background-color: var(--color-form-bg);
   padding: 2rem;
   border-radius: 12px;
-}
-
-.form-container{
-  margin: 0 auto;
   max-width: 500px;
 }
+
 
 .contact-field{
   display: flex;
@@ -393,7 +409,7 @@ form{
 }
 
 .contact-field input, textarea{
-  background-color: #1d243b;
+  background-color: var(--color-card-text);
   resize: none;
   color: var(--color-text-dark);
   font-family: var(--default-font);

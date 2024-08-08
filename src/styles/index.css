@@ -246,6 +246,15 @@ i{
   text-align: center; */
 }
 
+.success{
+  margin: 0 auto;
+  text-align: center;
+}
+
+.success p{
+  color: var(--color-card-text);
+  font-size: 24px;
+}
 .nav-links{
   display: flex;
   justify-content: center;
@@ -337,22 +346,48 @@ h1 {
 }
 
 
-button{
-  background-color: var(--color-primary);
+button {
+  background-color: var(--color-text-dark);
   color: var(--color-background-dark);
-  font-family: 'Poppins';
+  font-family: 'Poppins', sans-serif;
   font-size: 16px;
   font-weight: 600;
-  border: none;
   padding-inline: 1.2rem;
-  padding-block: .6rem;
-  border-radius: 12px;
+  padding-block: 0.6rem;
+  border: 2px solid var(--color-card-text);
   cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.4s ease-in-out;
+  z-index: 1; /* Ensure button content is on top */
 }
 
-button:hover, button a:hover{
-  color: white;
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-card-text); /* The color to change to */
+  transform: translateX(-100%);
+  transition: transform 0.4s ease-in-out;
+  z-index: -1; /* Ensure this stays behind the button content */
+}
 
+button:hover::before {
+  transform: translateX(0); /* Swipe the background color from left to right */
+}
+
+button:hover {
+  color: white; /* Change the text color on hover */
+}
+
+button a {
+  position: relative;
+  z-index: 2; /* Ensure the link text stays above everything */
+  text-decoration: none; /* Remove underline from link */
+  color: inherit; /* Ensure the link inherits the color from the button */
 }
 
 
@@ -388,12 +423,13 @@ form{
   flex-direction: column;
   flex: 1;
   flex-wrap: wrap;
-  background-color: var(--color-form-bg);
+  /* background-color: var(--color-form-bg); */
+  border-style: solid;
+  border-width: 2px;
+  border-color: var(--color-card-text);
   padding: 2rem;
-  border-radius: 12px;
   max-width: 500px;
 }
-
 
 .contact-field{
   display: flex;
@@ -404,8 +440,9 @@ form{
 .contact-field label {
   margin-bottom: .5rem;
   font-family: 'Poppins';
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--color-card-text)
 }
 
 .contact-field input, textarea{
@@ -428,7 +465,7 @@ textarea{
 }
 
 input:focus, textarea:focus{
-  border-color: var(--color-primary);
+  border: var(--color-primary);
   outline: none;
 }
 

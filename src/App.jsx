@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import './styles/index.css';
 import Header from './components/navigation/Header';
 import Hero from './components/pages/Hero';
 import Portfolio from './components/pages/Portfolio';

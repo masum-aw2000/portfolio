@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useForm, ValidationError } from '@formspree/react';
+import Success from "./Success";
 
 const Contact = () => {
   const [remainingChars, setRemainingChars] = useState(250);
@@ -26,7 +27,7 @@ const Contact = () => {
   };
 
   if (state.succeeded) {
-    return <p>Thanks for your message!</p>;
+    return <Success/>;
   }
 
   const remainingCharsClass = remainingChars <= 0 ? 'remaining-chars error' : 'remaining-chars';

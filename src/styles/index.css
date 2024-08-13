@@ -28,10 +28,15 @@
   --header-font: 'Poppins';
 }
 
+html, body{
+  box-sizing: border-box;
+}
+
 
 .container{
   padding: 7% 15%;
 }
+
 
 img{
   max-width: 350px;
@@ -64,19 +69,19 @@ header{
 }
 
 
-.hero-content{
+.hero-content, contact-content{
   margin-top: 5rem;
   margin-inline: 1.4rem;
 }
 
-#hero{
+#hero, #contact{
   /* min-height: 75vh; */
   display: flex;
   /* flex-direction: row; */
   text-align: left;
   /* align-items: center; */
   justify-content: center;
-  margin-block: .8rem;
+  margin-block: 1.8rem;
 }
 
 h2{
@@ -86,7 +91,7 @@ h2{
   margin-block: 0;
 }
 
-#hero-text{
+.text{
   font-size: 22px;
   font-weight: 400;
   /* margin: 0 auto; */
@@ -241,10 +246,6 @@ i{
   font-size: 35px;
 }
 
-#image {
-  /* margin: 0 auto;
-  text-align: center; */
-}
 
 .success{
   margin: 0 auto;
@@ -280,6 +281,11 @@ h1 {
   font-family: var(--header-font);
   font-size: 3.2em;
   line-height: 1.1;
+}
+
+
+h2{
+  margin-top: 2.5rem;
 }
 
 #portfolio{
@@ -390,6 +396,9 @@ button a {
   color: inherit; /* Ensure the link inherits the color from the button */
 }
 
+.submit-btn{
+  width: 100%;
+}
 
 .card-btn{
   border-radius: 0;
@@ -407,28 +416,27 @@ button a {
   color: var(--color-text-dark);
 }
 
-.form-container{
-  display: flex;
-  justify-content: center;
-  margin-top: 5rem;
-}
 
-#contact h2{
-  text-align: center;
-  margin-top: 2.5rem;
-}
 
-form{
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  flex-wrap: wrap;
+form {
   /* background-color: var(--color-form-bg); */
   border-style: solid;
   border-width: 2px;
   border-color: var(--color-card-text);
   padding: 2rem;
-  max-width: 500px;
+  width: 100%; /* Set to 100% of the container without exceeding */
+  box-sizing: border-box; /* Ensures padding and border are included in the element's width and height */
+}
+
+.contact-content{
+  margin-inline: 2em;
+}
+
+.contact-content.form {
+  justify-content: flex-end;
+  flex: 1; /* Allow the form container to flex and take up available space */
+  max-width: 600px; /* Limit max width to avoid excessive stretching */
+  padding: 0 1rem; /* Add some padding for better spacing */
 }
 
 .contact-field{

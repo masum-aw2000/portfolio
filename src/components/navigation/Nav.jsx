@@ -1,24 +1,38 @@
-import Link from "./Link";
+import PageLinks from "./PageLinks";
+import Logo from "./Logo";
+import Socials from "./Socials";
+import Hamburger from "./Hamburger";
+import { useState, useEffect } from "react";
 
 const Nav = () => {
+  const [showLinks, setShowLinks] = useState(true);
+
+  useEffect(() => {
+    function handleResize() {
+      const width = window.innerWidth || screen.width;
+      setShowLinks(width >= 1000);
+    }
+
+    // Initial check
+    handleResize();
+
+    // Listen to resize event
+    window.addEventListener('resize', handleResize);
+
+    // Cleanup on unmount
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    }
+  }, []);
+
   return (
     <nav>
-      <div className="logo"><img src="/img/logo.svg"></img></div>
-      <div className="nav-links" id="local">
-        {/* About Link */}
-        <Link name="about" destination="/" className="nav-link" />
-        {/* Portfolio Link */}
-        <Link name="portfolio" destination="/portfolio" className="nav-link" />
-        {/* Contact Link */}
-        <Link name="contact" destination="/contact" className="nav-link" />
-      </div>
-      <div className="socials">
-        <a href="https://github.com/masum-aw2000" target="_blank" rel="noopener nopreferrer"><i className="fa-brands fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/ma-sum-abdul-wadud-988972191/" target="_blank" rel="noopen nopreferrer"><i className="fa-brands fa-linkedin"></i></a>
-      </div>
-
-
+      <Logo />
+      <PageLinks showItem={showLinks ? 'show' : 'hide'} />
+      <Socials />
+      <Hamburger />
     </nav>
   );
 };
+
 export default Nav;

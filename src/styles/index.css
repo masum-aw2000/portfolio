@@ -79,8 +79,9 @@ header{
   display: flex;
   /* flex-direction: row; */
   text-align: left;
-  /* align-items: center; */
+  align-items: center;
   justify-content: center;
+  gap: 150px;
   margin-block: 1.8rem;
 }
 
@@ -194,6 +195,10 @@ h2{
 
 i{
   margin-inline: .4em;
+}
+
+.fa-bars{
+  color: var(--color-card-text);
 }
 
 .fa-github, .fa-linkedin {
@@ -429,7 +434,7 @@ form {
 }
 
 .contact-content{
-  margin-inline: 2em;
+  margin-inline-end: 2em;
 }
 
 .contact-content.form {
@@ -505,4 +510,41 @@ a:active{
 }
 a:hover {
   color: var(--color-primary);
+}
+
+.show{
+  display: inherit;
+}
+
+.hide{
+  display: none;
+}
+
+
+@media screen and (max-width: 1000px) {
+
+  .container{
+    padding: 2% 8%;
+  }
+
+  #hero, #contact{
+    gap: 0;
+  }
+  #hero{
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  #contact{
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .contact-content.form {
+    /* flex: 1; Allow the form container to flex and take up available space */
+    width: 100%;; /* Limit max width to avoid excessive stretching */
+    padding: 0 1rem; /* Add some padding for better spacing */
+  }
+
+  
 }

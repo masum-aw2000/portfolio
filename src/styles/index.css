@@ -530,6 +530,7 @@ a:hover {
   #hero, #contact{
     gap: 0;
   }
+
   #hero{
     flex-direction: column-reverse;
     text-align: center;
@@ -538,6 +539,10 @@ a:hover {
   #contact{
     flex-direction: column;
     text-align: center;
+  }
+
+  .contact-content {
+    margin: 0;
   }
 
   .contact-content.form {

@@ -29,7 +29,7 @@ const Nav = () => {
     <nav>
       <Logo />
       <PageLinks showItem={showLinks ? 'show' : 'hide'} />
-      <Socials />
+      <Socials showItem={showLinks ? 'show' : 'hide'}/>
       <Hamburger />
     </nav>
   );

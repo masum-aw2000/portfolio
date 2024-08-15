@@ -20,18 +20,6 @@ function App() {
           <Route path="/contact" element={<Contact />} />
         </Routes>
       </Router>
-
-      {/* <hr></hr> */}
-      {/* portfolio */}
-      {/*<section id='portfolio'>
-      <h1>Projects</h1>
-        <Portfolio/>
-      </section>
-      <hr></hr>
-    
-      <section id='contact'>
-        <Contact />
-      </section>*/}
     </div>
   )
 }

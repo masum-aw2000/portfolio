@@ -1,6 +1,5 @@
 /* eslint-disable react/prop-types */
-import PageLinks from "./PageLinks";
-import Socials from "./Socials";
+import MenuOverlay from "../views/MenuOverlay";
 import { useState, useEffect } from "react";
 
 // Show the hamburger icon at appropriate widths (<1000px), hide at higher widths
@@ -43,8 +42,7 @@ const Hamburger = () => {
         <div className={`hamburger-container ${showHamburger ? 'show' : 'hide'}`}>
             <i  onClick={handleToggle} className="fa-solid fa-bars"></i>
             <div className={`hamburger-content ${isCollapsed ? 'hide' : 'show'}`}>
-                <PageLinks />
-                <Socials />
+                <MenuOverlay/>
             </div>
         </div>
     )

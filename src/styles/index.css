@@ -502,7 +502,6 @@ input:focus, textarea:focus{
 
 }
 
-
 .overlay {
   background-color: var(--color-overlay);
   position: fixed; /* Change to fixed so it covers the whole screen */
@@ -549,11 +548,39 @@ a:hover {
   display: none;
 }
 
+@media  screen and (max-width: 1920px) {
+
+  #hero, #contact{
+    margin-block: 0;
+    gap: 0;
+  }
+  #contact{ 
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .contact-content.form {
+    /* flex: 1; Allow the form container to flex and take up available space */
+    width: 100%;; /* Limit max width to avoid excessive stretching */
+    padding: 0 1rem; /* Add some padding for better spacing */
+  }
+
+  
+
+  
+}
+
 
 @media screen and (max-width: 1000px) {
 
+  
   .container{
-    padding: 2% 8%;
+    padding: 0 2%;
+  }
+
+  .text{
+    font-size: 18px;
+    text-align: center;
   }
 
   #hero, #contact{
@@ -565,9 +592,9 @@ a:hover {
     text-align: center;
   }
 
-  #contact{
-    flex-direction: column;
-    text-align: center;
+
+  .hero-content.profile{
+    display: none;
   }
   .nav-link a, .fa-brands {
     font-weight: 500;
@@ -578,12 +605,6 @@ a:hover {
 
   .contact-content {
     margin: 0;
-  }
-
-  .contact-content.form {
-    /* flex: 1; Allow the form container to flex and take up available space */
-    width: 100%;; /* Limit max width to avoid excessive stretching */
-    padding: 0 1rem; /* Add some padding for better spacing */
   }
 
 

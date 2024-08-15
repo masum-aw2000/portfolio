@@ -1,9 +1,5 @@
-/* eslint-disable react/prop-types */
 import MenuOverlay from "../views/MenuOverlay";
 import { useState, useEffect } from "react";
-
-// Show the hamburger icon at appropriate widths (<1000px), hide at higher widths
-// When hamburger icon is clicked, toggle containing content 
 
 const Hamburger = () => {
 
@@ -11,23 +7,18 @@ const Hamburger = () => {
     const [showHamburger, setShowHamburger] = useState(false);
 
     useEffect(() => {
-
         function handleResize() {
             const width = window.innerWidth || screen.width;
-            if (width < 1000){
-                setShowHamburger(true);
-            }else{
-                setShowHamburger(false);
-            }
+            setShowHamburger(width < 1000);
         }
 
-        // initial check
+        // Initial check
         handleResize();
 
-        // listen to resize event
+        // Listen to resize event
         window.addEventListener('resize', handleResize);
 
-        // cleanup on unmount
+        // Cleanup on unmount
         return () => {
             window.removeEventListener('resize', handleResize);
         }
@@ -37,14 +28,18 @@ const Hamburger = () => {
         setIsCollapsed(!isCollapsed);
     }
 
+    function closeOverlay() {
+        setIsCollapsed(true);
+    }
 
     return (
         <div className={`hamburger-container ${showHamburger ? 'show' : 'hide'}`}>
-            <i  onClick={handleToggle} className="fa-solid fa-bars"></i>
+            <i onClick={handleToggle} className="fa-solid fa-bars"></i>
             <div className={`hamburger-content ${isCollapsed ? 'hide' : 'show'}`}>
-                <MenuOverlay/>
+                <MenuOverlay closeOverlay={closeOverlay} isCollapsed={isCollapsed} />
             </div>
         </div>
-    )
+    );
 }
+
 export default Hamburger;

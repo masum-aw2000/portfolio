@@ -6,7 +6,7 @@
 
   color-scheme: light dark;
   color: var(--color-text-dark);
-  background-color: #FCEFF9;
+  background-color: #FDFFF7;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -20,8 +20,8 @@
 
   --color-card-header: #687766;
   --color-card-bg: #dededb;
-  --color-card-text: #3D3D3D;
-  --color-card-text-t: #3d3d3d92;
+  --color-card-text: #50514f;
+  --color-card-text-t: #50514f;
   --color-form-bg: #938E88;
   --color-overlay: #3d3d3d;
 
@@ -159,8 +159,6 @@ h2{
   font-size: 48px;
   letter-spacing: .2em;
 }
-
-
 .image{
   border-radius: 100%;
   border: solid 10px #8ea490;

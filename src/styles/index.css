@@ -301,7 +301,7 @@ h2{
 .card-container {
   display: flex;
   /* background: linear-gradient(to right, rgba(0, 0, 0, 0), var(--color-secondary), rgba(0, 0, 0, 0.026)); */
-  background-color: var(--color-background-dark);
+  background-color: #fff;
   min-width: 450px;
   width: 850px;
   padding: 3rem;
@@ -310,6 +310,7 @@ h2{
   position: relative;
   overflow: hidden;
   transition: transform 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1), 0 6px 20px rgba(0, 0, 0, 0.1);
 }
 
 
@@ -343,6 +344,9 @@ h2{
   z-index: 1;
 }
 
+.card-title, .card-desc{
+  color: var(--color-card-text);
+}
 
 .card-title{
   margin-bottom: 20px;
@@ -353,6 +357,20 @@ h2{
 
 .card-body{
   margin-block: 2rem;
+}
+
+.tag-container{
+  display: flex;
+  flex-direction: row;
+  gap: 1.2em;
+  margin-bottom: 2rem;
+}
+
+.card-tag{
+  border: 1px solid var(--color-primary);
+  border-radius: 12px;
+  padding: .4rem;
+
 }
 
 
@@ -604,7 +622,6 @@ a:hover {
   .contact-content {
     margin: 0;
   }
-
 
   .mobile-links > .nav-links{
     display: block;

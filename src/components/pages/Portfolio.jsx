@@ -12,7 +12,7 @@ const Portfolio = () => {
   }, []);
 
   return (
-    <>
+    <section id="portfolio">
       {projects.map((project, index) => (
         <Card
           key={index}
@@ -23,7 +23,7 @@ const Portfolio = () => {
           tags={project.tags}
         />
       ))}
-    </>
+      </section>
   );
 }
 

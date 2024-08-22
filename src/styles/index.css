@@ -425,17 +425,18 @@ button a {
 .card-btn{
   border-radius: 0;
   width: 12rem;
+  background-color: #fff;
 }
 
 .card-btn a {
   text-decoration: none;
   width: 100%;
-  color: var(--color-background-dark);
+
 }
 
 .card-btn :hover{
   text-decoration: none;
-  color: var(--color-text-dark);
+  color: #fff;
 }
 
 

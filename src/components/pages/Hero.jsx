@@ -3,9 +3,9 @@ const Hero = () => {
     return (
         <>
             <div className="hero-content about">
-                <h1>Ma&apos;Sum Abdul-Wadud</h1>
+                <h1>Hello world!</h1>
                 <p className="text">
-                    I am a frontend web developer specialzing in React.
+                    My name is Ma&apos;Sum (hence Mas devs). I am a frontend developer specializing in React.
                 </p>
             </div>
             <div className="hero-content profile">

@@ -37,14 +37,30 @@ main {
   margin: 0 auto;
 }
 
+/* Default state */
 section{
-  margin-bottom: 4rem;
+  margin-block: 5.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+/* Active state */
+section.visible{
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .container{
   padding: 7% 15%;
 }
 
+ul{
+  margin: 0;
+}
+li{
+  list-style: none;
+}
 footer {
   position: relative;
   bottom: 0;
@@ -81,14 +97,12 @@ header{
 }
 
 
-.hero-content, contact-content{
+/* .hero-content, contact-content{
   margin-top: 5rem;
   margin-inline: 1.4rem;
-}
+} */
 
-
-
-#hero, #contact{
+#hero{
   display: flex;
   flex: 1; 
   text-align: left;
@@ -96,7 +110,12 @@ header{
   gap: 2rem;
 }
 
-#contact{ align-items: center;}
+#portfolio, #contact{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
 
 footer  > p{
   text-align: center;
@@ -277,15 +296,15 @@ i{
   display: flex;
   justify-content: center;
   flex-direction: row;
+  gap: .95rem;
 }
 
 .nav-link{
-  margin-inline: .7rem;
   text-align: center;
 }
 
 .nav-link a {
-  font-weight: 500;
+  font-weight: 400;
   color: var(--color-card-text);
   text-decoration:none;
 }
@@ -305,18 +324,13 @@ h2{
   margin-top: 2.5rem;
 }
 
-#portfolio{
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
+
 
 .card-container {
   display: flex;
   /* background: linear-gradient(to right, rgba(0, 0, 0, 0), var(--color-secondary), rgba(0, 0, 0, 0.026)); */
   background-color: var(--color-card-bg);
-  min-width: 450px;
+  max-width: 750px;
   /* width: 850px; */
   padding: 3rem;
   /* border-radius: 12px; */
@@ -413,27 +427,6 @@ button {
   z-index: 1; /* Ensure button content is on top */
 }
 
-button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: var(--color-card-text); /* The color to change to */
-  transform: translateX(-100%);
-  transition: transform 0.4s ease-in-out;
-  z-index: -1; /* Ensure this stays behind the button content */
-}
-
-button:hover::before {
-  transform: translateX(0); /* Swipe the background color from left to right */
-}
-
-button:hover {
-  color: white; /* Change the text color on hover */
-}
-
 button a {
   position: relative;
   z-index: 2; /* Ensure the link text stays above everything */
@@ -443,6 +436,7 @@ button a {
 
 .submit-btn{
   width: 100%;
+  background-color: var(--color-primary);
 }
 
 .card-btn :hover{
@@ -451,17 +445,16 @@ button a {
 }
 
 form {
-  /* background-color: var(--color-form-bg); */
-  border-style: solid;
-  border-width: 2px;
+  background-color: var(--color-card-bg);
+  /* border-style: solid;
+  border-width: 2px; */
+  border-radius: 12px;
+  max-width: 550px;
+  text-align: left;
   border-color: var(--color-card-text);
   padding: 2rem;
   width: 100%; /* Set to 100% of the container without exceeding */
   box-sizing: border-box; /* Ensures padding and border are included in the element's width and height */
-}
-
-.contact-content{
-  margin-inline-end: 2em;
 }
 
 .contact-content.form {
@@ -494,8 +487,8 @@ form {
   border-style: solid;
   border-width: .8px;
   border-radius: .2rem;
-  border-color: var(--color-text-dark);
-  padding: .7rem;
+  /* border-color: var(--color-text-dark); */
+  padding: .9rem;
   transition: border-color 0.3s ease;
 }
 
@@ -505,14 +498,14 @@ textarea{
 }
 
 input:focus, textarea:focus{
-  border: var(--color-primary);
+  border-color: var(--color-primary);
   outline: none;
 }
 
 .remaining-chars{
   font-family: 'Roboto';
   font-size: 14px;
-  color: #515971
+  color: var(--color-form-bg);
 }
 
 .remaining-chars.error {
@@ -529,17 +522,22 @@ input:focus, textarea:focus{
 }
 
 .overlay {
-  background-color: var(--color-overlay);
-  position: fixed; /* Change to fixed so it covers the whole screen */
+  /* background-color: var(--color-card-bg); */
+  border: 2px solid var(--color-primary);
+  border-radius: 12px;
+  margin-right: 2rem;
+  display: flex;
+  flex-direction: column;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%; /* Ensure it covers the full height */
-  z-index: 100;
-  display: block;
-  padding: 2%;
+  /* width: 100%; */
+  /* z-index: 100; */
+  /* display: block; */
+  padding: 7%;
   box-sizing: border-box;
+  transition: 0.3s ease;
 }
+
 
 .close {
   text-align: end;
@@ -577,58 +575,55 @@ a:hover {
 
 @media  screen and (max-width: 1920px) {
 
-  #hero, #contact{
-    margin-block: 0;
-    gap: 0;
+  section{
+    margin-block: 3.5rem;
   }
-  #contact{ 
-    flex-direction: column;
-    text-align: center;
-  }
-  
+
   .contact-content.form {
     /* flex: 1; Allow the form container to flex and take up available space */
     width: 100%;; /* Limit max width to avoid excessive stretching */
     padding: 0 1rem; /* Add some padding for better spacing */
   }
 
-  
-
-  
 }
 
 
 @media screen and (max-width: 1000px) {
-
   
   .container{
     padding: 0 2%;
   }
 
+
+  #hero{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+
   .text{
     font-size: 18px;
     text-align: center;
-    color: 
-  }
-
-  #hero, #contact{
-    gap: 0;
-  }
-
-  #hero{
-    flex-direction: column-reverse;
-    text-align: center;
+    margin: 0 auto;
   }
 
 
   .hero-content.profile{
     display: none;
   }
+
+  .nav-links{
+    padding: 1.2em;
+  }
   .nav-link a, .fa-brands {
     font-weight: 500;
-    font-size: 3rem;
-    color: var(--color-card-bg);
+    font-size: 32px;
+    color: var(--color-p-dark);
     text-decoration:none;
+  }
+
+  .socials{
+    text-align: center;
   }
 
   .contact-content {
@@ -642,4 +637,24 @@ a:hover {
   .socials {
     margin: 0 auto;
   }
+
+   /* Remove hover effects */
+   .card:hover, 
+   .button:hover, 
+   .nav-link a:hover, 
+   .socials .fa-brands:hover {
+     /* Add rules to disable the hover effects */
+     transform: none;
+     background-color: inherit;
+     color: inherit;
+   }
+}
+
+
+@media screen and (max-width: 700px ){
+
+  .card-img{
+    display: none;
+  }
+
 }

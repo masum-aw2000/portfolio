@@ -2,14 +2,11 @@
 Author: Ma'Sum Abdul-Wadud
 Last Updated: 8/26/2024
 Protected under Copyright.
-
-
-
 Copright 2024.
 */
 
 import './styles/index.css';
-import { useRef } from 'react';
+import { useRef, useEffect } from 'react';
 import Header from './components/navigation/Header';
 import Hero from './components/pages/Hero';
 import Portfolio from './components/pages/Portfolio';
@@ -35,6 +32,34 @@ function App() {
       ref.current.scrollIntoView({ behavior: 'smooth' });
     }
   };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sectionElements = [heroRef.current, portfolioRef.current, contactRef.current];
+      sectionElements.forEach((section) => {
+        if (section) {
+          const sectionTop = section.getBoundingClientRect().top;
+          const sectionVisible = sectionTop - window.innerHeight + 100;
+          if (sectionVisible < 0) {
+            section.classList.add("visible");
+          } else {
+            section.classList.remove("visible");
+          }
+        }
+      });
+    };
+    // Initial check
+    handleScroll();
+
+    // Listen to scroll event
+    window.addEventListener("scroll", handleScroll);
+
+    // Cleanup on unmount
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
 
   return (
     <main>

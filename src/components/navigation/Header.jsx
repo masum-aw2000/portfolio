@@ -1,11 +1,12 @@
+/* eslint-disable react/prop-types */
 // src/components/Header.jsx
 
 import Nav from "./Nav";
 
-const Header = () => {
+const Header = ({scrollToSection}) => {
     return (
         <header>
-            <Nav/>
+            <Nav scrollToSection={scrollToSection}/>
         </header>
         
     )

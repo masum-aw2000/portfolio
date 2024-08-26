@@ -8,9 +8,9 @@ const Link = ({ name, destination, scrollToSection }) => {
     };
   
     return (
-      <div className="nav-link">
-        <a href={destination} onClick={handleClick}>{name}</a>
-      </div>
+      <li className="nav-link" onClick={handleClick}>
+        <a href={destination} >{name}</a>
+      </li>
     );
   };
   

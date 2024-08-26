@@ -1,22 +1,17 @@
 /* eslint-disable react/prop-types */
 import Link from "./Link";
 
-
-const PageLinks = ({showItem}) => {
-
-    // const handleCollapse = (isCollapsed) => {
-    //     return isCollapsed ? 'collapsed-true' : 'collapsed-false';
-    // }
-    return(
+const PageLinks = ({ showItem, scrollToSection }) => {
+  return (
     <div className={`nav-links ${showItem}`} id="local">
-        {/* About Link */}
-        <Link name="about" destination="/" className="nav-link" />
-        {/* Portfolio Link */}
-        <Link name="portfolio" destination="/portfolio" className="nav-link" />
-        {/* Contact Link */}
-        <Link name="contact" destination="/contact" className="nav-link" />
-      </div>
-    )
-}
+      {/* About Link */}
+      <Link name="about" destination="/" scrollToSection={scrollToSection} />
+      {/* Portfolio Link */}
+      <Link name="portfolio" destination="/portfolio" scrollToSection={scrollToSection} />
+      {/* Contact Link */}
+      <Link name="contact" destination="/contact" scrollToSection={scrollToSection} />
+    </div>
+  );
+};
 
 export default PageLinks;

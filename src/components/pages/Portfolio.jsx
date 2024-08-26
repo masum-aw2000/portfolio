@@ -4,6 +4,7 @@ import Card from "../card/Card";
 const Portfolio = () => {
   const [projects, setProjects] = useState([]);
 
+  // fetch data from the projects.json file
   useEffect(() => {
     fetch('/projects.json')
       .then(response => response.json())
@@ -12,7 +13,9 @@ const Portfolio = () => {
   }, []);
 
   return (
-    <section id="portfolio">
+    <>
+      <h2>Portfolio</h2>
+    {/* iterate through the JSON file and render dynamically */}
       {projects.map((project, index) => (
         <Card
           key={index}
@@ -23,7 +26,7 @@ const Portfolio = () => {
           tags={project.tags}
         />
       ))}
-      </section>
+      </>
   );
 }
 

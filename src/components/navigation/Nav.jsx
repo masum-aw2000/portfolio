@@ -1,10 +1,11 @@
+/* eslint-disable react/prop-types */
 import PageLinks from "./PageLinks";
 import Logo from "./Logo";
 import Socials from "./Socials";
 import Hamburger from "./Hamburger";
 import { useState, useEffect } from "react";
 
-const Nav = () => {
+const Nav = ({scrollToSection}) => {
   const [showLinks, setShowLinks] = useState(true);
 
   useEffect(() => {
@@ -28,7 +29,7 @@ const Nav = () => {
   return (
     <nav>
       <Logo />
-      <PageLinks showItem={showLinks ? 'show' : 'hide'} />
+      <PageLinks showItem={showLinks ? 'show' : 'hide'} scrollToSection={scrollToSection} />
       <Socials showItem={showLinks ? 'show' : 'hide'}/>
       <Hamburger />
     </nav>

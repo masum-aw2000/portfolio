@@ -1,4 +1,4 @@
-import PageLinks from "../navigation/PageLinks";
+
 import Socials from "../navigation/Socials";
 
 // eslint-disable-next-line react/prop-types
@@ -10,7 +10,6 @@ const MenuOverlay = ({ closeOverlay, isCollapsed }) => {
                 <i className="fa-solid fa-x" onClick={closeOverlay}></i>
             </div>
             <div className="overlay-content mobile-links">
-                <PageLinks />
                 <Socials />
             </div>
         </div>

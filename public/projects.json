@@ -15,7 +15,7 @@
         "cardTitle": "Advice Generator",
         "cardDescription": "Need advice? This web app randomly generates slips of advice from the Advice Slip JSON API.",
         "imgURL": "/img/advice-app.jpg",
-        "link": "https://dictionaryappsolution.netlify.app/",
+        "link": "https://advicegeneratorsolution.netlify.app/",
         "tags": [
             "React",
             "API",

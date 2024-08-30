@@ -1,4 +1,14 @@
-[
+[    {
+        "cardTitle": "A Call From the Past",
+        "cardDescription": "This project aims to highlight one of the many artifacts found in the Trenotoniana exhibit at the Trenton Free Public Library. Made in collaboration with the Trentoniana Room of the Trenton Free Public Library.",
+        "imgURL": "/img/phonebooth.png",
+        "link": "https://acallfromthepast.netlify.app/",
+        "tags": [
+            "HTML",
+            "Bootstrap",
+            "JavaScript"
+        ]
+    },
     {
         "cardTitle": "Dictionary App",
         "cardDescription": "This is a simple dictionary app using the free Dictionary API.",
@@ -23,17 +33,7 @@
             "CSS"
         ]
     },
-    {
-        "cardTitle": "A Call From the Past",
-        "cardDescription": "This project aims to highlight one of the many artifacts found in the Trenotoniana exhibit at the Trenton Free Public Library. Made in collaboration with the Trentoniana Room of the Trenton Free Public Library.",
-        "imgURL": "/img/phonebooth.png",
-        "link": "https://acallfromthepast.netlify.app/",
-        "tags": [
-            "HTML",
-            "Bootstrap",
-            "JavaScript"
-        ]
-    },
+
     {
         "cardTitle": "MajorMatch",
         "cardDescription": "MajorMatch is a work-in-progress project. Initially starting as a thesis project, MajorMatch aims to streamline the process of matching incoming freshmen or otherwise undecided students to potential majors at The College of New Jersey, my alma mater.",

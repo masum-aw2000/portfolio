@@ -1,18 +1,30 @@
 [
     {
         "id": 1,
-        "name":"The Trentoniana Room",
-        "logo":"/img/logos/trentoniana.png"
+        "name": "The Trentoniana Room",
+        "logo": "/img/logos/trentoniana.png",
+        "alt": "Trentoniana logo. Courtesy of The Trenotoniana Room.",
+        "link": "https://www.trentonlib.org/trentoniana/"
     },
     {
         "id": 2,
         "name": "Arm In Arm",
-        "logo": "/img/logos/aialogo.png"
+        "logo": "/img/logos/aialogo.png",
+        "alt": "Arm In Arm logo. Courtesy of Arm In Arm.",
+        "link": "https://arminarm.org/"
     },
     {
         "id": 3,
         "name": "ACCR",
-        "logo": "/img/logos/ACCR_Logo-Primary.png"
+        "logo": "/img/logos/ACCR_Logo-Primary.png",
+        "alt": "ACCR logo. Courtesy of The Atlantic Center for Capital Represenation.",
+        "link": "https://www.atlanticcenter.org/"
+    },
+    {
+        "id": 4,
+        "name": "William Trent House",
+        "logo": "/img/logos/trenthouse.jpg",
+        "alt": "Trent House logo. Courtesy of the William Trent House Association.",
+        "link"
     }
-
 ]

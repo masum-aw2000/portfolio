@@ -17,15 +17,21 @@ const Clients = () => {
 
     return (
         <>
-            <h2>Clients</h2>
+            <h1>Clients</h1>
+            <p className="text subheading">See who I&apos;ve worked with.</p>
             {/* iteratre through clients.json and render dynamically*/}
-            {clients.map((client, index) => (
-                <Client
-                    key={index}
-                    name={client.name}
-                    logo={client.logo}
-                />
-            ))}
+            <div className="clients-container">
+                {clients.map((client, index) => (
+                    <Client
+                        key={index}
+                        name={client.name}
+                        logo={client.logo}
+                        alt={client.alt}
+                        link={client.link}
+                    />
+                ))}
+            </div>
+
         </>
     )
 }

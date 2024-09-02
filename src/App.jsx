@@ -71,11 +71,11 @@ function App() {
         <section id='hero' ref={heroRef}>
           <Hero />
         </section>
-        <section id='clients' ref={clientsRef}>
-          <Clients />
-        </section>
         <section id='portfolio' ref={portfolioRef}>
           <Portfolio />
+        </section>
+        <section id='clients' ref={clientsRef}>
+          <Clients />
         </section>
         <section id='contact' ref={contactRef}>
           <Contact />

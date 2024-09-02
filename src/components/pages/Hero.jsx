@@ -4,8 +4,8 @@ const Hero = () => {
         <>
             <div className="hero-content about">
                 <h1>Hello world!</h1>
-                <p className="text">
-                    My name is Ma&apos;Sum (hence Mas devs). I am a frontend developer specializing in React.
+                <p className="text subheading">
+                    My name is Ma&apos;Sum (hence Mas Devs). I am an <a href="https://www.instagram.com/dct_tcnj/p/C6cREgluxB8/" className="ext-link" target="_blank">award-winning</a> frontend developer specializing in React.
                 </p>
             </div>
             <div className="hero-content profile">

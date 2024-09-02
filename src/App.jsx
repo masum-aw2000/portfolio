@@ -9,6 +9,7 @@ import './styles/index.css';
 import { useRef, useEffect } from 'react';
 import Header from './components/navigation/Header';
 import Hero from './components/pages/Hero';
+import Clients from './components/pages/Clients';
 import Portfolio from './components/pages/Portfolio';
 import Contact from './components/pages/Contact';
 import Footer from './components/views/Footer';
@@ -17,11 +18,13 @@ function App() {
 
   // Create refs for each section
   const heroRef = useRef(null);
+  const clientsRef = useRef(null);
   const portfolioRef = useRef(null);
   const contactRef = useRef(null);
 
   const sections = {
     "/": heroRef,
+    "/clients": clientsRef,
     "/portfolio": portfolioRef,
     "/contact": contactRef
   };
@@ -35,7 +38,7 @@ function App() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sectionElements = [heroRef.current, portfolioRef.current, contactRef.current];
+      const sectionElements = [heroRef.current, clientsRef.current, portfolioRef.current, contactRef.current];
       sectionElements.forEach((section) => {
         if (section) {
           const sectionTop = section.getBoundingClientRect().top;
@@ -71,9 +74,13 @@ function App() {
         <section id='portfolio' ref={portfolioRef}>
           <Portfolio />
         </section>
+        <section id='clients' ref={clientsRef}>
+          <Clients />
+        </section>
         <section id='contact' ref={contactRef}>
           <Contact />
         </section>
+
       </div>
       <Footer />
     </main>

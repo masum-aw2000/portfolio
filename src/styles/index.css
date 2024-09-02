@@ -28,7 +28,8 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-html, body{
+html,
+body {
   box-sizing: border-box;
 }
 
@@ -38,7 +39,7 @@ main {
 }
 
 /* Default state */
-section{
+section {
   margin-block: 5.5rem;
   opacity: 0;
   transform: translateY(20px);
@@ -46,31 +47,33 @@ section{
 }
 
 /* Active state */
-section.visible{
+section.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-.container{
+.container {
   padding: 7% 15%;
 }
 
-ul{
+ul {
   margin: 0;
 }
-li{
+
+li {
   list-style: none;
 }
+
 footer {
   position: relative;
   bottom: 0;
-  
+
 }
 
 
-img{
+img {
   max-width: 300px;
-  
+
 }
 
 hr {
@@ -80,7 +83,7 @@ hr {
   position: relative;
 }
 
-nav{
+nav {
   display: flex;
   flex-direction: row;
   vertical-align: middle;
@@ -89,7 +92,7 @@ nav{
 
 }
 
-header{
+header {
   margin: 0 auto;
   /* max-width: 650px; */
   padding-bottom: 15px;
@@ -102,37 +105,47 @@ header{
   margin-inline: 1.4rem;
 } */
 
-#hero{
+#hero {
   display: flex;
-  flex: 1; 
+  flex: 1;
   text-align: left;
   justify-content: center;
   gap: 2rem;
+  margin-top: 10.5rem;
+  margin-bottom: 8rem
 }
 
-#portfolio, #contact{
+#clients,
+#portfolio,
+#contact {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 }
 
-footer  > p{
+footer>p {
   text-align: center;
   margin: 0 auto;
 }
 
-h1, h2, h3, h4, h5, h6{
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   color: var(--color-text-dark);
+  margin-bottom: 0;
 }
 
-h2{
+h2 {
   font-size: 2.5rem;
   font-weight: 700;
   margin-block: 0;
 }
 
-.text{
+.text {
   font-size: 22px;
   font-weight: 400;
   /* margin: 0 auto; */
@@ -141,19 +154,25 @@ h2{
   max-width: 650px;
   line-height: 190%;
 }
+
 .identification-card-container {
-  perspective: 1000px; /* Provides the 3D perspective for the flip effect */
-  width: 800px; /* Set a specific width */
-  height: 600px; /* Set a specific height */
+  perspective: 1000px;
+  /* Provides the 3D perspective for the flip effect */
+  width: 800px;
+  /* Set a specific width */
+  height: 600px;
+  /* Set a specific height */
 }
 
 
-.identification-card{
+.identification-card {
   position: relative;
   width: 100%;
   height: 100%;
-  transform-style: preserve-3d; /* Ensure 3D transformations are preserved */
-  transition: transform 0.3s; /* Basic transition for now */
+  transform-style: preserve-3d;
+  /* Ensure 3D transformations are preserved */
+  transition: transform 0.3s;
+  /* Basic transition for now */
 }
 
 
@@ -162,29 +181,34 @@ h2{
   position: absolute;
   width: 100%;
   height: 100%;
-  background-color: var(--color-card-bg); /* Set the background color for both faces */
+  background-color: var(--color-card-bg);
+  /* Set the background color for both faces */
   backface-visibility: hidden;
   border-radius: 12px;
   transition: 0.3s ease;
 }
 
-.identification-card-front:hover, .identification-card-back:hover{
+.identification-card-front:hover,
+.identification-card-back:hover {
   cursor: pointer;
   transition: 0.3s ease;
   box-shadow: 0 0 10px #3D3D3D;
 }
 
 .identification-card-back {
-  transform: rotateY(180deg); /* Rotate the back side 180 degrees */
+  transform: rotateY(180deg);
+  /* Rotate the back side 180 degrees */
   transition: .6s ease;
 }
 
 .identification-card-container.flipped .identification-card {
-  transform: rotateY(180deg); /* Rotate the card 180 degrees when flipped */
+  transform: rotateY(180deg);
+  /* Rotate the card 180 degrees when flipped */
   transition: .6s ease;
 }
 
-.id-header, .id-header-back{
+.id-header,
+.id-header-back {
   margin-bottom: 1.2rem;
   border-radius: 12px 12px 0 0;
   padding: 1.2rem;
@@ -192,24 +216,29 @@ h2{
   position: relative;
 }
 
-.id-header h3{
+.id-header h3 {
   color: var(--color-card-text-t);
   margin: 0;
   font-size: 48px;
   letter-spacing: .2em;
 }
-.image, .card-img > img{
+
+.image,
+.card-img>img {
   border-radius: 12px;
   height: auto;
 }
-.id-body, .id-body-back{
+
+.id-body,
+.id-body-back {
   color: var(--color-card-text);
 }
-.id-body{
+
+.id-body {
   font-size: 24px;
 }
 
-.id-body-back{
+.id-body-back {
   text-align: left;
   padding-inline: 2rem;
   line-height: 2em;
@@ -220,24 +249,28 @@ h2{
   margin-bottom: 2em;
 }
 
-.id-footer{ 
+.id-footer {
   margin-top: 2rem;
 }
 
-i{
+i {
   margin-inline: .4em;
 }
 
-.fa-bars{
+.fa-bars {
   color: var(--color-card-text);
 }
 
-.fa-github, .fa-linkedin, .nav-link {
+.fa-github,
+.fa-linkedin,
+.nav-link {
   color: var(--color-text-dark);
   transition: .3s ease;
 }
 
-.fa-github:hover, .fa-linkedin:hover, .nav-link {
+.fa-github:hover,
+.fa-linkedin:hover,
+.nav-link {
   color: var(--color-card-header);
   transition: .3s ease;
 }
@@ -261,55 +294,57 @@ i{
   font-weight: 500;
 }
 
-.id-header-back h3{
+.id-header-back h3 {
   color: var(--color-card-text-t);
   margin: 0;
   font-size: 48px;
   letter-spacing: .2em;
 }
 
-.links{
+.links {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.links i{
+.links i {
   margin-inline: 1rem;
 }
 
-i{
+i {
   font-size: 35px;
 }
 
 
-.success{
+.success {
   margin: 0 auto;
   text-align: center;
 }
 
-.success p{
+.success p {
   color: var(--color-card-text);
   font-size: 24px;
 }
-.nav-links{
+
+.nav-links {
   display: flex;
   justify-content: center;
   flex-direction: row;
   gap: .95rem;
 }
 
-.nav-link{
+.nav-link {
   text-align: center;
 }
 
 .nav-link a {
   font-weight: 400;
   color: var(--color-card-text);
-  text-decoration:none;
+  text-decoration: none;
 }
 
-#local{
+
+#local {
   vertical-align: middle;
 }
 
@@ -320,7 +355,7 @@ h1 {
 }
 
 
-h2{
+h2 {
   margin-top: 2.5rem;
 }
 
@@ -363,32 +398,34 @@ h2{
   opacity: 1;
 }
 
-.card-desc, .card-img {
+.card-desc,
+.card-img {
   position: relative;
   margin-inline: 1.2rem;
   z-index: 1;
 }
 
-.card-img > img {
+.card-img>img {
   max-width: 300px;
 }
 
-.card-title, .card-desc{
+.card-title,
+.card-desc {
   color: var(--color-text-dark);
 }
 
-.card-title{
+.card-title {
   margin-bottom: 20px;
   font-size: 32px;
   font-family: 'Poppins';
   font-weight: 600;
 }
 
-.card-body{
+.card-body {
   margin-block: 2rem;
 }
 
-.tag-container{
+.tag-container {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
@@ -396,7 +433,7 @@ h2{
   margin-bottom: 2rem;
 }
 
-.card-tag{
+.card-tag {
   background-color: var(--color-primary);
   font-size: 16px;
   border-radius: 18px;
@@ -424,22 +461,26 @@ button {
   position: relative;
   overflow: hidden;
   transition: color 0.4s ease-in-out;
-  z-index: 1; /* Ensure button content is on top */
+  z-index: 1;
+  /* Ensure button content is on top */
 }
 
 button a {
   position: relative;
-  z-index: 2; /* Ensure the link text stays above everything */
-  text-decoration: none; /* Remove underline from link */
-  color: inherit; /* Ensure the link inherits the color from the button */
+  z-index: 2;
+  /* Ensure the link text stays above everything */
+  text-decoration: none;
+  /* Remove underline from link */
+  color: inherit;
+  /* Ensure the link inherits the color from the button */
 }
 
-.submit-btn{
+.submit-btn {
   width: 100%;
   background-color: var(--color-primary);
 }
 
-.card-btn :hover{
+.card-btn :hover {
   text-decoration: none;
   color: #fff;
 }
@@ -453,18 +494,23 @@ form {
   text-align: left;
   border-color: var(--color-card-text);
   padding: 2rem;
-  width: 100%; /* Set to 100% of the container without exceeding */
-  box-sizing: border-box; /* Ensures padding and border are included in the element's width and height */
+  width: 100%;
+  /* Set to 100% of the container without exceeding */
+  box-sizing: border-box;
+  /* Ensures padding and border are included in the element's width and height */
 }
 
 .contact-content.form {
   justify-content: flex-end;
-  flex: 1; /* Allow the form container to flex and take up available space */
-  max-width: 600px; /* Limit max width to avoid excessive stretching */
-  padding: 0 1rem; /* Add some padding for better spacing */
+  flex: 1;
+  /* Allow the form container to flex and take up available space */
+  max-width: 600px;
+  /* Limit max width to avoid excessive stretching */
+  padding: 0 1rem;
+  /* Add some padding for better spacing */
 }
 
-.contact-field{
+.contact-field {
   display: flex;
   flex-direction: column;
   margin-top: 1.2rem;
@@ -478,7 +524,8 @@ form {
   color: var(--color-card-text)
 }
 
-.contact-field input, textarea{
+.contact-field input,
+textarea {
   background-color: var(--color-card-text);
   resize: none;
   color: var(--color-text-dark);
@@ -492,27 +539,28 @@ form {
   transition: border-color 0.3s ease;
 }
 
-textarea{
+textarea {
   height: 100px;
   width: auto;
 }
 
-input:focus, textarea:focus{
+input:focus,
+textarea:focus {
   border-color: var(--color-primary);
   outline: none;
 }
 
-.remaining-chars{
+.remaining-chars {
   font-family: 'Roboto';
   font-size: 14px;
   color: var(--color-form-bg);
 }
 
 .remaining-chars.error {
-  color:#ff5a5a;
+  color: #ff5a5a;
 }
 
-.bottom{
+.bottom {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -548,81 +596,166 @@ input:focus, textarea:focus{
 }
 
 .overlay-content.close {
-  align-self: flex-end; /* Align close button to the right */
+  align-self: flex-end;
+  /* Align close button to the right */
   cursor: pointer;
 }
 
+.ext-link {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: 0.2s ease;
+}
 
-a:visited{
+.ext-link a:hover {
+  scale: 2;
+}
+
+
+a:visited {
   text-decoration: none;
 }
 
-a:active{
+a:active {
   text-decoration: none;
 }
+
 a:hover {
   color: var(--color-primary);
 }
 
-.show{
+.show {
   display: inherit;
 }
 
-.hide{
+.hide {
   display: none;
 }
 
+.client {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-text-dark);
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
 
-@media  screen and (max-width: 1920px) {
+.client:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
 
-  section{
+.client-logo {
+  max-width: 100%;
+  height: 100px;
+  /* Limit height */
+  filter: grayscale(100%);
+  -webkit-filter: grayscale(100%);
+  transition: filter 0.3s ease;
+}
+
+.client:hover .client-logo {
+  filter: grayscale(0%);
+  -webkit-filter: grayscale(0%);
+}
+
+.clients-container {
+  display: grid;
+  grid-auto-flow: column;
+  /* Forces grid items to flow into columns */
+  grid-auto-columns: minmax(150px, 1fr);
+  /* Defines a minimum width for each column */
+  gap: 20px;
+  /* Space between grid items */
+  padding: 20px;
+  overflow-x: auto;
+  /* Allows scrolling horizontally if content overflows */
+}
+
+
+@media screen and (max-width: 1920px) {
+
+  section {
     margin-block: 3.5rem;
   }
 
   .contact-content.form {
     /* flex: 1; Allow the form container to flex and take up available space */
-    width: 100%;; /* Limit max width to avoid excessive stretching */
-    padding: 0 1rem; /* Add some padding for better spacing */
+    width: 100%;
+    ;
+    /* Limit max width to avoid excessive stretching */
+    padding: 0 1rem;
+    /* Add some padding for better spacing */
   }
 
 }
 
 
 @media screen and (max-width: 1000px) {
-  
-  .container{
+
+  h1,
+  h2 {
+    font-size: 2.2rem;
+  }
+
+  .container {
     padding: 0 2%;
   }
 
+  .clients-container {
+    grid-auto-flow: row;
+    /* Change to vertical stacking */
+    grid-template-columns: 1fr;
+    /* Single column layout */
+    grid-auto-columns: unset;
+    /* Remove auto columns to ensure full-width stacking */
+    overflow-x: unset;
+    /* Remove horizontal scrolling */
+  }
 
-  #hero{
+
+  .client-logo {
+    filter: none;
+    -webkit-filter: none;
+  }
+
+  #hero {
     display: flex;
     flex-direction: column;
     text-align: center;
   }
 
-  .text{
+  .text {
     font-size: 18px;
     text-align: center;
     margin: 0 auto;
   }
 
+  .subheading {
+    margin-block: 1.2rem;
+  }
 
-  .hero-content.profile{
+
+  .hero-content.profile {
     display: none;
   }
 
-  .nav-links{
+  .nav-links {
     padding: 1.2em;
   }
-  .nav-link a, .fa-brands {
+
+  .nav-link a,
+  .fa-brands {
     font-weight: 500;
     font-size: 32px;
     color: var(--color-p-dark);
-    text-decoration:none;
+    text-decoration: none;
   }
 
-  .socials{
+  .socials {
     text-align: center;
   }
 
@@ -630,7 +763,7 @@ a:hover {
     margin: 0;
   }
 
-  .mobile-links > .nav-links{
+  .mobile-links>.nav-links {
     display: block;
   }
 
@@ -638,22 +771,22 @@ a:hover {
     margin: 0 auto;
   }
 
-   /* Remove hover effects */
-   .card:hover, 
-   .button:hover, 
-   .nav-link a:hover, 
-   .socials .fa-brands:hover {
-     /* Add rules to disable the hover effects */
-     transform: none;
-     background-color: inherit;
-     color: inherit;
-   }
+  /* Remove hover effects */
+  .card:hover,
+  .button:hover,
+  .nav-link a:hover,
+  .socials .fa-brands:hover {
+    /* Add rules to disable the hover effects */
+    transform: none;
+    background-color: inherit;
+    color: inherit;
+  }
 }
 
 
-@media screen and (max-width: 700px ){
+@media screen and (max-width: 700px) {
 
-  .card-img{
+  .card-img {
     display: none;
   }
 

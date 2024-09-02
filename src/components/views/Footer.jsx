@@ -11,7 +11,7 @@ const Footer = () => {
 
     return (
         <footer>
-            <p className="text">Copyright &copy; {getYear()}</p>
+            <p className="text">&copy; Mas Devs {getYear()}</p>
         </footer>
     )
 }

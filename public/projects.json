@@ -1,4 +1,5 @@
-[    {
+[
+    {
         "cardTitle": "A Call From the Past",
         "cardDescription": "This project aims to highlight one of the many artifacts found in the Trenotoniana exhibit at the Trenton Free Public Library. Made in collaboration with the Trentoniana Room of the Trenton Free Public Library.",
         "imgURL": "/img/phonebooth.png",
@@ -7,6 +8,18 @@
             "HTML",
             "Bootstrap",
             "JavaScript"
+        ]
+    },
+    {
+        "cardTitle": "MajorMatch",
+        "cardDescription": "MajorMatch is a work-in-progress project. Initially starting as a thesis project, MajorMatch aims to streamline the process of matching incoming freshmen or otherwise undecided students to potential majors at The College of New Jersey, my alma mater.",
+        "imgURL": "/img/majormatch.png",
+        "link": "https://melodic-beijinho-48d223.netlify.app/",
+        "tags": [
+            "React",
+            "CSS",
+            "JavaScript",
+            "Netlify"
         ]
     },
     {
@@ -27,23 +40,10 @@
         "imgURL": "/img/advice-app.jpg",
         "link": "https://advicegeneratorsolution.netlify.app/",
         "tags": [
-            "React",
-            "API",
+            "HTML",
             "JavaScript",
-            "CSS"
-        ]
-    },
-
-    {
-        "cardTitle": "MajorMatch",
-        "cardDescription": "MajorMatch is a work-in-progress project. Initially starting as a thesis project, MajorMatch aims to streamline the process of matching incoming freshmen or otherwise undecided students to potential majors at The College of New Jersey, my alma mater.",
-        "imgURL": "/img/majormatch.png",
-        "link": "https://melodic-beijinho-48d223.netlify.app/",
-        "tags": [
-            "React",
             "CSS",
-            "JavaScript",
-            "Netlify"
+            "API"
         ]
     }
 ]

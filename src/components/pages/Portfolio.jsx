@@ -14,7 +14,8 @@ const Portfolio = () => {
 
   return (
     <>
-      <h2>Portfolio</h2>
+      <h1>Portfolio</h1>
+      <p className='text subheading'>Take a look at my work.</p>
     {/* iterate through the JSON file and render dynamically */}
       {projects.map((project, index) => (
         <Card

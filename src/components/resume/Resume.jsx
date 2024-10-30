@@ -1,20 +1,35 @@
-// src/components/views/Resume.jsx
-import Entry from "./Entry";
+import { useState } from "react";
 
-const Resume = () => {
-    return (
-        <div className="resume">
-            <div className="resume-header">
-                <div className="name"></div>
-                <div className="resume-links">
-                    {/* insert resume link components here */}
-                </div>
+function Resume() {
+  const [showModal, setShowModal] = useState(false);
+
+  const openModal = () => setShowModal(true);
+  const closeModal = () => setShowModal(false);
+
+  return (
+    <div>
+      <button onClick={openModal}>Open Resume</button>
+
+      {showModal && (
+        <>
+          <div className="backdrop" onClick={closeModal}></div>
+          <div className="modal">
+            <button onClick={closeModal} style={{ alignSelf: "flex-end" }}>
+              Close
+            </button>
+            <div className="iframe-container">
+              <iframe
+                src="/resume.pdf"
+                title="Resume PDF"
+                width="100%"
+                height="100%"
+              />
             </div>
-            <div className="resume-body">
-                {/* insert Entry components here */}
-            </div>
-        </div>
-    );
-};
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 export default Resume;

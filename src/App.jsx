@@ -6,9 +6,11 @@ Copright 2024.
 */
 
 import './styles/index.css';
+import { Router, Routes, Route } from 'react-router-dom';
 import { useRef, useEffect } from 'react';
 import Header from './components/navigation/Header';
 import Hero from './components/pages/Hero';
+import Resume from './components/resume/Resume';
 import Clients from './components/pages/Clients';
 import Portfolio from './components/pages/Portfolio';
 import Contact from './components/pages/Contact';
@@ -17,6 +19,11 @@ import Footer from './components/views/Footer';
 function App() {
 
   // Create refs for each section
+  <Router>
+    <Routes>
+      <Route path='/resume' element={Resume}/>
+    </Routes>
+  </Router>
   const heroRef = useRef(null);
   const clientsRef = useRef(null);
   const portfolioRef = useRef(null);

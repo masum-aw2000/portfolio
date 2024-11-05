@@ -3,3 +3,5 @@
 const ResumeLink = ({ linkIconURL, linkURL}) => {
     return
 }
+
+export default ResumeLink;

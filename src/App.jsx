@@ -37,37 +37,63 @@ const App = () => {
     }
   };
 
-  useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: '0px', // Full viewport checking
-      threshold: 0.1,    // Triggers easily when 10% is visible
-    };
+useEffect(() => {
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px', 
+    threshold: 0.1,    
+  };
 
-    const observerCallback = (entries) => {
-      entries.forEach((entry) => {
-        const hash = `#${entry.target.id}`;
+  const observerCallback = (entries) => {
+    // 1. Check if the user has scrolled to the absolute bottom of the page
+    const isAtBottom = (window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 50;
 
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          if (window.location.hash !== hash) {
-            window.history.replaceState(null, '', hash);
-          }
-        } else {
-          entry.target.classList.remove('visible');
+    if (isAtBottom) {
+      // Force the contact section to be active and update URL
+      if (window.location.hash !== '#contact') {
+        window.history.replaceState(null, '', '#contact');
+      }
+      // Optional: Force visibility classes on contact while keeping others active
+      if (contactRef.current) contactRef.current.classList.add('visible');
+      return; // Exit early since we handled the bottom boundary
+    }
+
+    // 2. Standard observer logic for all other sections
+    entries.forEach((entry) => {
+      const hash = `#${entry.target.id}`;
+
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (window.location.hash !== hash) {
+          window.history.replaceState(null, '', hash);
         }
-      });
-    };
-
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
-
-    const targets = [heroRef.current, portfolioRef.current, clientsRef.current, contactRef.current];
-    targets.forEach((target) => {
-      if (target) observer.observe(target);
+      } else {
+        entry.target.classList.remove('visible');
+      }
     });
+  };
 
-    return () => observer.disconnect();
-  }, []);
+  const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+  const targets = [heroRef.current, portfolioRef.current, clientsRef.current, contactRef.current];
+  targets.forEach((target) => {
+    if (target) observer.observe(target);
+  });
+
+  // Add a scroll listener JUST to catch the absolute bottom edge case when observer stops firing
+  const handleScrollBottomCheck = () => {
+    const isAtBottom = (window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 50;
+    if (isAtBottom && window.location.hash !== '#contact') {
+      window.history.replaceState(null, '', '#contact');
+    }
+  };
+  window.addEventListener('scroll', handleScrollBottomCheck);
+
+  return () => {
+    observer.disconnect();
+    window.removeEventListener('scroll', handleScrollBottomCheck);
+  };
+}, []);
 
   return (
     <main>

@@ -14,60 +14,67 @@ import Portfolio from './components/pages/Portfolio';
 import Contact from './components/pages/Contact';
 import Footer from './components/views/Footer';
 
-function App() {
-
+const App = () => {
   // Create refs for each section
   const heroRef = useRef(null);
-  const clientsRef = useRef(null);
   const portfolioRef = useRef(null);
+  const clientsRef = useRef(null);
   const contactRef = useRef(null);
 
-  const sections = {
-    "/": heroRef,
-    "/clients": clientsRef,
-    "/portfolio": portfolioRef,
-    "/contact": contactRef
-  };
+  // Smooth scroll handler when clicking nav links
+  const scrollToSection = (hash) => {
+    const sections = {
+      '#hero': heroRef,
+      '#portfolio': portfolioRef,
+      '#clients': clientsRef,
+      '#contact': contactRef,
+    };
 
-  const scrollToSection = (path) => {
-    const ref = sections[path];
-    if (ref && ref.current) {
-      ref.current.scrollIntoView({ behavior: 'smooth' });
+    const targetRef = sections[hash];
+    if (targetRef && targetRef.current) {
+      targetRef.current.scrollIntoView({ behavior: 'smooth' });
+      window.history.pushState(null, '', hash);
     }
   };
 
   useEffect(() => {
-    const handleScroll = () => {
-      const sectionElements = [heroRef.current, clientsRef.current, portfolioRef.current, contactRef.current];
-      sectionElements.forEach((section) => {
-        if (section) {
-          const sectionTop = section.getBoundingClientRect().top;
-          const sectionVisible = sectionTop - window.innerHeight + 100;
-          if (sectionVisible < 0) {
-            section.classList.add("visible");
-          } else {
-            section.classList.remove("visible");
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px', // Full viewport checking
+      threshold: 0.1,    // Triggers easily when 10% is visible
+    };
+
+    const observerCallback = (entries) => {
+      entries.forEach((entry) => {
+        const hash = `#${entry.target.id}`;
+
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (window.location.hash !== hash) {
+            window.history.replaceState(null, '', hash);
           }
+        } else {
+          entry.target.classList.remove('visible');
         }
       });
     };
-    // Initial check
-    handleScroll();
 
-    // Listen to scroll event
-    window.addEventListener("scroll", handleScroll);
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
 
-    // Cleanup on unmount
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    const targets = [heroRef.current, portfolioRef.current, clientsRef.current, contactRef.current];
+    targets.forEach((target) => {
+      if (target) observer.observe(target);
+    });
+
+    return () => observer.disconnect();
   }, []);
-
 
   return (
     <main>
       <div className='container'>
+        {/* Pass the handler down to Header */}
         <Header scrollToSection={scrollToSection} />
+        
         <section id='hero' ref={heroRef}>
           <Hero />
         </section>
@@ -80,11 +87,10 @@ function App() {
         <section id='contact' ref={contactRef}>
           <Contact />
         </section>
-
       </div>
       <Footer />
     </main>
   );
-}
+};
 
 export default App;

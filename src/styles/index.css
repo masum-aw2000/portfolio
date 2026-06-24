@@ -791,3 +791,63 @@ a:hover {
   }
 
 }
+
+
+
+/* ==========================================
+   Page Links & Header Navigation Styling
+   ========================================== */
+
+/* Target the container wrapping your navigation items */
+.page-links {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;          /* Generous spacing between nav links */
+  align-items: center;
+}
+
+/* Style the navigation buttons to strip default browser styles */
+.page-links button {
+  background: transparent;
+  color: var(--color-p-dark); /* Subtle off-white from your design variables */
+  font-family: var(--header-font), 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  
+  /* Smooth transition for hover effects */
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+/* Hover State - Accent color matches your branding */
+.page-links button:hover {
+  color: var(--color-primary); /* #3b85e7 blue glow */
+  background-color: rgba(59, 133, 231, 0.08); /* Extremely subtle blue tint background */
+}
+
+/* Optional Active State Indicator (when the hash route is matching) */
+.page-links button:active {
+  transform: scale(0.98); /* Slight click response */
+}
+
+/* Ensure mobile layout displays stacked links gracefully */
+@media screen and (max-width: 1000px) {
+/* Override the hide rule specifically for page links so they stay visible */
+  .hide.page-links {
+    display: flex !important; 
+    flex-direction: row;     /* Keep them horizontal */
+    flex-wrap: wrap;         /* Let them wrap to a new line if they run out of space */
+    justify-content: center;
+    gap: 0.5rem;             /* Tighten the gap for small screens */
+    width: 100%;
+  }
+
+/* Make the buttons shrink gracefully instead of blowing up to 24px */
+  .page-links button {
+    font-size: 15px;         /* Slightly smaller text for compact screens */
+    padding: 0.3rem 0.5rem;  /* Tighter padding */
+  }
+}

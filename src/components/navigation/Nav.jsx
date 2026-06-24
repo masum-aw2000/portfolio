@@ -5,7 +5,7 @@ import Socials from "./Socials";
 import Hamburger from "./Hamburger";
 import { useState, useEffect } from "react";
 
-const Nav = ({scrollToSection}) => {
+const Nav = ({ scrollToSection }) => {
   const [showLinks, setShowLinks] = useState(true);
 
   useEffect(() => {
@@ -14,21 +14,15 @@ const Nav = ({scrollToSection}) => {
       setShowLinks(width >= 1000);
     }
 
-    // Initial check
     handleResize();
-
-    // Listen to resize event
     window.addEventListener('resize', handleResize);
-
-    // Cleanup on unmount
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    }
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   return (
     <nav>
       <Logo />
+      {/* Forwarding the prop down to PageLinks */}
       <PageLinks showItem={showLinks ? 'show' : 'hide'} scrollToSection={scrollToSection} />
       <Socials showItem={showLinks ? 'show' : 'hide'}/>
       <Hamburger />

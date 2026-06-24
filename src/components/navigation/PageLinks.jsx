@@ -1,14 +1,12 @@
 /* eslint-disable react/prop-types */
-import Link from "./Link";
-
 const PageLinks = ({ showItem, scrollToSection }) => {
   return (
-    <ul className={`nav-links ${showItem}`} id="local">
-      {/* Portfolio Link */}
-      <Link name="portfolio" destination="/portfolio" scrollToSection={scrollToSection} />
-      {/* Contact Link */}
-      <Link name="contact" destination="/contact" scrollToSection={scrollToSection} />
-    </ul>
+    <div className={`page-links ${showItem}`}>
+      <button onClick={() => scrollToSection('#hero')}>Home</button>
+      <button onClick={() => scrollToSection('#portfolio')}>Portfolio</button>
+      <button onClick={() => scrollToSection('#clients')}>Clients</button>
+      <button onClick={() => scrollToSection('#contact')}>Contact</button>
+    </div>
   );
 };
 

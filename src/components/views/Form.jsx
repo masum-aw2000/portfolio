@@ -14,7 +14,7 @@ const Form = () => {
         message: "",
     });
 
-    const formID = import.meta.env.VITE_APP_FORMSPREE_ID;
+    const formID = import.meta.env.VITE_APP_FORMSPREE_ID || 'test-form-id';
     const [state, handleSubmit] = useForm(formID);
 
     const handleChange = (e) => {

@@ -1,4 +1,12 @@
 // src/components/pages/Skills.jsx
+/**
+ * Skills component
+ * Displays the skills and capabilities of the developer in categorized sections.
+ * Each category contains a list of relevant skills.
+ * The component is designed to be responsive and visually consistent with the rest of the portfolio.
+ * It uses a grid layout to display skill categories and their respective items.
+ */
+
 const skillCategories = [
   {
     label: "Build & Design",
@@ -24,9 +32,10 @@ const skillCategories = [
     label: "Strategy & Support",
     items: [
       "Tech Consulting",
+      "SEO & Search Visibility",
       "Site Redesigns",
       "Domain & Hosting",
-      "Rapid Prototyping",
+      "Analytics & Performance",
     ],
   },
 ];
@@ -49,20 +58,24 @@ const Skills = () => {
             key={group.label}
             className="flex flex-col rounded-2xl border border-ink/10 bg-surface p-6 shadow-sm"
           >
-            <h3 className="mb-4 text-xs font-semibold uppercase tracking-widest text-primary">
+            <h3 className="mb-5 text-xs font-semibold uppercase tracking-widest text-primary">
               {group.label}
             </h3>
 
-            <div className="flex flex-wrap gap-2">
+            <ul className="space-y-3">
               {group.items.map((skill) => (
-                <span
+                <li
                   key={skill}
-                  className="rounded-full border border-ink/10 bg-bg/70 px-3.5 py-1.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
+                  className="flex items-center gap-3 text-sm font-medium text-ink"
                 >
-                  {skill}
-                </span>
+                  <i
+                    className="fa-solid fa-check shrink-0 text-xs text-primary"
+                    aria-hidden="true"
+                  />
+                  <span>{skill}</span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         ))}
       </div>

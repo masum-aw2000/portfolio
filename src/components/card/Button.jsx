@@ -2,6 +2,11 @@
 // Last updated: 12/29/2026
 /* eslint-disable react/prop-types */
 
+/**
+ * Button component
+ * Renders a styled button that links to an external URL.
+ * The button includes an icon and text, with hover and active effects.
+ */
 const Button = ({ link, text }) => {
   return (
     <a

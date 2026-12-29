@@ -1,5 +1,11 @@
 // src/components/pages/Contact.jsx
 // Last updated: 12/29/2026
+
+/**
+ * Contact component
+ * Displays a contact form for users to get in touch with the developer.
+ * The form is rendered using the Form view component.
+ */
 import Form from "../views/Form";
 
 const Contact = () => {

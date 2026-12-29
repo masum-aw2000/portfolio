@@ -4,10 +4,10 @@ const Hero = () => {
     <div className="flex flex-col-reverse items-center justify-between gap-12 pt-8 md:flex-row md:gap-16 md:pt-16">
       <div className="max-w-xl text-center md:text-left">
         <h1 className="font-heading text-5xl font-semibold tracking-tight text-ink md:text-6xl">
-          Hello world!
+          Hello!
         </h1>
         <p className="mt-6 text-lg leading-relaxed text-ink-muted md:text-xl">
-          My name is Ma&apos;Sum (hence Mas Devs). I am an{" "}
+          I&apos;m Ma&apos;Sum. I am an{" "}
           <a
             href="https://www.instagram.com/dct_tcnj/p/C6cREgluxB8/"
             target="_blank"
@@ -22,7 +22,7 @@ const Hero = () => {
 
       <div className="shrink-0">
         <img
-          src="/img/avatar.png"
+          src="/img/avatar.jpg"
           alt="Ma'Sum Abdul-Wadud"
           className="h-56 w-56 rounded-2xl border border-ink/10 object-cover shadow-md md:h-64 md:w-64"
         />

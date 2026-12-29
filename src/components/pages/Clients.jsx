@@ -1,6 +1,12 @@
 // src/components/pages/Clients.jsx
 // Last updated: 12/29/2026
 
+/**
+ * Clients component
+ * Displays a list of clients the developer has worked with.
+ * Each client is rendered using the Client view component.
+ * The component fetches client data from a JSON file and renders it dynamically.
+ */
 import Client from "../views/Client";
 import { useState, useEffect } from "react";
 

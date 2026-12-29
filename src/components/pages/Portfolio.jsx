@@ -21,7 +21,7 @@ const Portfolio = () => {
           Portfolio
         </h2>
         <p className="mt-4 text-lg text-ink-muted">
-          Take a look at my work.
+          Modern websites and web apps built for real organizations.
         </p>
       </div>
 
@@ -32,6 +32,8 @@ const Portfolio = () => {
             key={project.cardTitle || index}
             cardTitle={project.cardTitle}
             cardDescription={project.cardDescription}
+            goal={project.goal}
+            deliverables={project.deliverables}
             imgURL={project.imgURL}
             link={project.link}
             tags={project.tags}

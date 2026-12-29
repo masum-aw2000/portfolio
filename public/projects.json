@@ -1,49 +1,35 @@
 [
-    {
-        "cardTitle": "A Call From the Past",
-        "cardDescription": "This project aims to highlight one of the many artifacts found in the Trenotoniana exhibit at the Trenton Free Public Library. Made in collaboration with the Trentoniana Room of the Trenton Free Public Library.",
-        "imgURL": "/img/phonebooth.png",
-        "link": "https://acallfromthepast.netlify.app/",
-        "tags": [
-            "HTML",
-            "Bootstrap",
-            "JavaScript"
-        ]
-    },
-    {
-        "cardTitle": "MajorMatch",
-        "cardDescription": "MajorMatch is a work-in-progress project. Initially starting as a thesis project, MajorMatch aims to streamline the process of matching incoming freshmen or otherwise undecided students to potential majors at The College of New Jersey, my alma mater.",
-        "imgURL": "/img/majormatch.png",
-        "link": "https://melodic-beijinho-48d223.netlify.app/",
-        "tags": [
-            "React",
-            "CSS",
-            "JavaScript",
-            "Netlify"
-        ]
-    },
-    {
-        "cardTitle": "Dictionary App",
-        "cardDescription": "This is a simple dictionary app using the free Dictionary API.",
-        "imgURL": "/img/desktop.png",
-        "link": "https://dictionaryappsolution.netlify.app/",
-        "tags": [
-            "React",
-            "API",
-            "JavaScript",
-            "CSS"
-        ]
-    },
-    {
-        "cardTitle": "Advice Generator",
-        "cardDescription": "Need advice? This web app randomly generates slips of advice from the Advice Slip JSON API.",
-        "imgURL": "/img/advice-app.jpg",
-        "link": "https://advicegeneratorsolution.netlify.app/",
-        "tags": [
-            "HTML",
-            "JavaScript",
-            "CSS",
-            "API"
-        ]
-    }
+  {
+    "cardTitle": "Zeta Iota Lambda — Custom Website & Web App",
+    "goal": "Replace a dated web presence with a modern, mobile-friendly site that makes it easy for members and the community to find chapter info, register for events, and stay connected.",
+    "deliverables": [
+      "Clean, mobile-first layout tailored to look sharp on phones, tablets, and desktops.",
+      "Built-in event listings, easy content updates, and a secure backend so the chapter can manage its own data without breaking the site.",
+      "Fast turnaround from idea to live site using modern workflows and custom code."
+    ],
+    "tags": ["Mobile-First", "Event Listings", "Self-Managed", "Fast Turnaround"],
+    "link": "https://zil1906.org/"
+  },
+  {
+    "cardTitle": "Claimed LLC — Executive Consulting Website",
+    "goal": "Create a polished, authoritative online presence for an executive leadership consulting firm serving school districts, nonprofits, and organizations—making it easy for prospective partners to understand the mission and reach out.",
+    "deliverables": [
+      "Clear, story-driven layout highlighting the founder's background, mission, vision, and core services.",
+      "Dedicated testimonials showcase that builds instant trust with educators and organizational leaders.",
+      "Streamlined partner-inquiry flow with responsive design for seamless viewing on any device."
+    ],
+    "tags": ["Brand Presence", "Mobile-First", "Testimonials", "Lead Generation"],
+    "link": "https://claimedllc.org/"
+  },
+  {
+    "cardTitle": "William Trent House Museum — Historic Landmark Website",
+    "goal": "Give a National Historic Landmark in Trenton, NJ an accessible, welcoming online home where visitors, educators, and community members can plan tours, explore events, and support the museum.",
+    "deliverables": [
+      "Clear visitor-first layout highlighting tour hours, admission details, group bookings, and upcoming community events.",
+      "Dedicated educational sections for archaeological history, resident stories, and community initiatives including bilingual outreach.",
+      "Integrated donation and volunteer pathways to help the museum connect with supporters and grow community involvement."
+    ],
+    "tags": ["Visitor Info", "Events", "Donations", "Nonprofit"],
+    "link": "https://www.williamtrenthouse.org/"
+  }
 ]

@@ -1,16 +1,23 @@
+// src/components/pages/Contact.jsx
+// Last updated: 12/29/2026
 import Form from "../views/Form";
 
-
 const Contact = () => {
-  
   return (
-    <>
-        <h1>Contact</h1>
-        <p className="text subheading">Want to get in touch? Send me a quick message!</p>
-        <Form/>
-      
-    </>
+    <div className="flex flex-col items-center">
+      <div className="mb-10 text-center">
+        <h2 className="font-heading text-4xl font-semibold tracking-tight text-ink md:text-5xl">
+          Contact
+        </h2>
+        <p className="mt-4 text-lg text-ink-muted">
+          Want to get in touch? Send me a quick message!
+        </p>
+      </div>
 
+      <div className="w-full max-w-xl">
+        <Form />
+      </div>
+    </div>
   );
 };
 

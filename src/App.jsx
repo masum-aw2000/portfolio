@@ -9,7 +9,8 @@ import './styles/index.css';
 import { useRef, useEffect } from 'react';
 import Header from './components/navigation/Header';
 import Hero from './components/pages/Hero';
-import Clients from './components/pages/Clients';
+// import Clients from './components/pages/Clients';
+import Skills from './components/pages/Skills';
 import Portfolio from './components/pages/Portfolio';
 import Contact from './components/pages/Contact';
 import Footer from './components/views/Footer';
@@ -18,6 +19,7 @@ const App = () => {
   const heroRef = useRef(null);
   const portfolioRef = useRef(null);
   const clientsRef = useRef(null);
+  const skillsRef = useRef(null);
   const contactRef = useRef(null);
 
   const scrollToSection = (hash) => {
@@ -25,6 +27,7 @@ const App = () => {
       '#hero': heroRef,
       '#portfolio': portfolioRef,
       '#clients': clientsRef,
+      '#skills': skillsRef,
       '#contact': contactRef,
     };
 
@@ -72,6 +75,7 @@ const App = () => {
       heroRef.current,
       portfolioRef.current,
       clientsRef.current,
+      skillsRef.current,
       contactRef.current,
     ];
 
@@ -110,8 +114,8 @@ const App = () => {
             <Portfolio />
           </section>
 
-          <section id="clients" ref={clientsRef} className="scroll-mt-24">
-            <Clients />
+          <section id="skills" ref={skillsRef} className="scroll-mt-24">
+            <Skills />
           </section>
 
           <section id="contact" ref={contactRef} className="scroll-mt-24">

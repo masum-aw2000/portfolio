@@ -1,56 +1,36 @@
+/* eslint-disable react/prop-types */
+// Last updated: 12/29/2026
 import MenuOverlay from "../views/MenuOverlay";
-import { useState, useEffect } from "react";
-import $ from 'jquery';
+import { useState } from "react";
 
-const Hamburger = () => {
+const Hamburger = ({ scrollToSection }) => {
+  const [isOpen, setIsOpen] = useState(false);
 
-    const [isCollapsed, setIsCollapsed] = useState(true);
-    const [showHamburger, setShowHamburger] = useState(false);
+  const toggleMenu = () => setIsOpen((prev) => !prev);
+  const closeOverlay = () => setIsOpen(false);
 
-    useEffect(() => {
-        function handleResize() {
-            const width = window.innerWidth || screen.width;
-            setShowHamburger(width < 1000);
-        }
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        onClick={toggleMenu}
+        aria-label={isOpen ? "Close menu" : "Open menu"}
+        aria-expanded={isOpen}
+        className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-ink transition-colors duration-200 hover:bg-primary/10 hover:text-primary"
+      >
+        <i className={`fa-solid ${isOpen ? "fa-xmark" : "fa-bars"} text-lg`} />
+      </button>
 
-        // Initial check
-        handleResize();
-
-        // Listen to resize event
-        window.addEventListener('resize', handleResize);
-
-        // Cleanup on unmount
-        return () => {
-            window.removeEventListener('resize', handleResize);
-        }
-    }, []);
-
-    function handleToggle() {
-        if (isCollapsed) {
-            $(".hamburger-content").slideDown(300); // jQuery slideDown for smooth transition
-        } else {
-            $(".hamburger-content").slideUp(300); // jQuery slideUp to hide smoothly
-        }
-        setIsCollapsed(!isCollapsed);
-
-    }
-
-    function closeOverlay() {
-        $(".hamburger-content").slideUp(300, () => {
-            setIsCollapsed(true); // Update state after the animation completes
-        });
-    }
-
-    return (
-        <div className={`hamburger-container ${showHamburger ? 'show' : 'hide'}`}>
-            {isCollapsed && (
-                <i onClick={handleToggle} className="fa-solid fa-bars"></i>
-            )}
-            <div className={`hamburger-content ${isCollapsed ? 'hide' : 'show'}`}>
-                <MenuOverlay closeOverlay={closeOverlay} isCollapsed={isCollapsed} />
-            </div>
+      {isOpen && (
+        <div className="absolute right-0 top-12 z-50 w-64 origin-top-right rounded-2xl border border-ink/10 bg-surface p-5 shadow-lg transition-all duration-200">
+          <MenuOverlay
+            closeOverlay={closeOverlay}
+            scrollToSection={scrollToSection}
+          />
         </div>
-    );
-}
+      )}
+    </div>
+  );
+};
 
 export default Hamburger;

@@ -1,19 +1,17 @@
-
+// src/components/views/MenuOverlay.jsx
+/* eslint-disable react/prop-types */
+// Last updated: 12/29/2026
+import PageLinks from "../navigation/PageLinks";
 import Socials from "../navigation/Socials";
 
-// eslint-disable-next-line react/prop-types
-const MenuOverlay = ({ closeOverlay, isCollapsed }) => {
-
-    return (
-        <div className={`overlay ${isCollapsed ? 'hide' : 'show'}`}>
-            <div className="overlay-content close">
-                <i className="fa-solid fa-x" onClick={closeOverlay}></i>
-            </div>
-            <div className="overlay-content mobile-links">
-                <Socials />
-            </div>
-        </div>
-    );
+const MenuOverlay = ({ closeOverlay, scrollToSection }) => {
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <PageLinks scrollToSection={scrollToSection} onLinkClick={closeOverlay} />
+      <div className="h-px w-full bg-ink/10" aria-hidden="true" />
+      <Socials />
+    </div>
+  );
 };
 
 export default MenuOverlay;

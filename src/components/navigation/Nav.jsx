@@ -1,4 +1,5 @@
 /* eslint-disable react/prop-types */
+// Last updated: 12/29/2026
 import PageLinks from "./PageLinks";
 import Logo from "./Logo";
 import Socials from "./Socials";

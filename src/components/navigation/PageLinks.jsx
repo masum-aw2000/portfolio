@@ -3,7 +3,7 @@ const PageLinks = ({ scrollToSection, onLinkClick }) => {
   const links = [
     { label: 'Home', hash: '#hero' },
     { label: 'Portfolio', hash: '#portfolio' },
-    { label: 'Clients', hash: '#clients' },
+    // { label: 'Clients', hash: '#clients' },
     { label: 'Contact', hash: '#contact' },
   ];
 

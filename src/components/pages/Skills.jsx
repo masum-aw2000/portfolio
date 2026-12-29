@@ -33,7 +33,7 @@ const skillCategories = [
     items: [
       "Tech Consulting",
       "SEO & Search Visibility",
-      "Site Redesigns",
+      "Ongoing Support",
       "Domain & Hosting",
       "Analytics & Performance",
     ],
